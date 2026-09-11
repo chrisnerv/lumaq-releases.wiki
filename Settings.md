@@ -1,6 +1,6 @@
 # Settings
 
-Everything is in the side panel: Tab, I, or a right-click on the video. Tabs: **Info**, **Subtitles**, **Audio**, **Image**, **Settings**. One line per setting below. Sliders: double-click resets to the default; the wheel moves by small steps. Switches show "●" when on and "○" when off. Everything is saved immediately in `state.json` (see [Installation](Installation)).
+Everything is in the side panel: Tab, I, or a right-click on the video. Tabs: **Info**, **Subtitles**, **Audio**, **Image**, **Settings**. One line per setting below. Sliders: double-click resets to the default; the wheel moves by small steps. Switches show "●" when on and "○" when off. A row of choices (for example Automatic (Windows) · English · Français) stays on the line of its label when it fits; otherwise the label keeps its line and the whole group moves to the next line, right-aligned, never split. Everything is saved immediately in `state.json` (see [Installation](Installation)).
 
 <!-- SCREENSHOT: settings-tab.png — the Settings tab scrolled to the top (Profile, Playback, Music, Window, Network, Online subtitles) -->
 

@@ -1,4 +1,4 @@
-**LumaQ 0.6.10**
+**LumaQ 0.6.12**
 
 - [Home](Home)
 - [Installation](Installation)

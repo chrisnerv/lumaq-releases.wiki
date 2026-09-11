@@ -27,7 +27,7 @@ RWT3CdO3Xm2HT/Ai9MHZvzMOoI0jvQ946G6GK4h8rRxP1RDSb/jOQ3Zw
 The `.sig` file on the Releases page is a minisign signature encoded in base64 (Tauri's format). With [minisign](https://jedisct1.github.io/minisign/) installed, in PowerShell, from the folder holding the installer and its `.sig`:
 
 ```powershell
-$v = "0.6.10"
+$v = "0.6.12"
 [IO.File]::WriteAllText("LumaQ_${v}_x64-setup.exe.minisig", [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String((Get-Content "LumaQ_${v}_x64-setup.exe.sig" -Raw).Trim())))
 minisign -Vm "LumaQ_${v}_x64-setup.exe" -x "LumaQ_${v}_x64-setup.exe.minisig" -P RWT3CdO3Xm2HT/Ai9MHZvzMOoI0jvQ946G6GK4h8rRxP1RDSb/jOQ3Zw
 ```
@@ -38,7 +38,7 @@ minisign -Vm "LumaQ_${v}_x64-setup.exe" -x "LumaQ_${v}_x64-setup.exe.minisig" -P
 
 - At launch, at most once a day, LumaQ reads `latest.json` on this repository. If a newer version exists, the installer is downloaded in the background, its signature is checked, and it is kept in the data folder. Nothing is installed during your session.
 - At the next launch, if an installer is waiting, its signature is checked again, it runs silently, and LumaQ restarts on the new version.
-- Settings › About shows the version, a **Check for updates** button, and the result: "LumaQ 0.6.10 is up to date · checked at 22:41", "0.6.11 available" with an **Install** button, or "Check failed · no network / GitHub unreachable / invalid response".
+- Settings › About shows the version, a **Check for updates** button, and the result: "LumaQ 0.6.12 is up to date · checked at 22:41", "0.6.13 available" with an **Install** button, or "Check failed · no network / GitHub unreachable / invalid response".
 - To update by hand, run a newer installer over the current one.
 
 ## Where your data is

@@ -1,6 +1,6 @@
 # Licenses
 
-The texts below are shipped with LumaQ: installer licence page, `licenses\` folder next to the program, and Settings › About › **Licences and notices** (every text unfolds in the panel). This page repeats the inventory of that section for version 0.6.10.
+The texts below are shipped with LumaQ: installer licence page, `licenses\` folder next to the program, and Settings › About › **Licences and notices** (every text unfolds in the panel). This page repeats the inventory of that section for version 0.6.12.
 
 ## LumaQ
 

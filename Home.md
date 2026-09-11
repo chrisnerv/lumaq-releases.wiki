@@ -2,7 +2,7 @@
 
 LumaQ is a video and music player for Windows. It plays local files, folders and network shares, and online addresses through yt-dlp. It loads subtitles from disk or from OpenSubtitles, remembers where you stopped, and switches to a music mode for audio files. The interface disappears while you watch: only the picture is on screen until you move the mouse. Playback is done by libmpv (the engine of mpv); the window and interface are built with Tauri.
 
-**Download:** [latest release](https://github.com/chrisnerv/lumaq-releases/releases/latest) (`LumaQ_<version>_x64-setup.exe`). Reference version of this wiki: **0.6.10**.
+**Download:** [latest release](https://github.com/chrisnerv/lumaq-releases/releases/latest) (`LumaQ_<version>_x64-setup.exe`). Reference version of this wiki: **0.6.12**.
 
 <!-- SCREENSHOT: home-playback.png — playback with the controls visible (top row with the title, bottom bar with progress and states), on a real film frame, window about 1280×720 -->
 
