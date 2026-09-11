@@ -3,7 +3,7 @@
 ## Download
 
 1. Open the [Releases page](https://github.com/chrisnerv/lumaq-releases/releases) and take the latest `LumaQ_<version>_x64-setup.exe`.
-2. Run it. The installer is in English or French, following the language of Windows.
+2. Run it. The installer is in English or French, following the language of Windows. LumaQ itself follows the language of Windows too; Settings › Interface › Language lets you choose English or Français instead.
 3. Pages: Welcome, licence (the third-party notice), then installation. When a previous version is present, the installer proposes to uninstall it first; keep the default. Click Finish.
 
 The installer installs LumaQ for your Windows account (no administrator rights needed) in `%LOCALAPPDATA%\LumaQ` (the program is `%LOCALAPPDATA%\LumaQ\lumaq.exe`; you can choose another folder on the directory page) and downloads the WebView2 runtime if Windows does not have it. It creates a Start menu entry and, if you tick the option, a desktop shortcut.

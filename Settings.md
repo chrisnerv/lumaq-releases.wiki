@@ -73,6 +73,7 @@ Geometry (rotation, flip, ratio, zoom) goes back to the defaults when the next f
 | Music › Gradient | rainbow · logo · Luma |
 | Music › Frame rate | 30 · 60 |
 | Window › Dark room | Dim the other screens in fullscreen (D key), on by default |
+| Interface › Language | Automatic (Windows) · English · Français. Automatic follows the language of Windows at every launch; English or Français is kept whatever Windows says. The change applies at once, without stopping playback |
 | Network › Cache | Auto · 50 MB · 200 MB · 1 GB |
 | Online subtitles › OpenSubtitles API key | Shown masked ("••••1234" or "None"); click to enter a new one, "Clear the key" to remove it; link to get a free key |
 | Shortcuts | One line per action, grouped by section; click, press a key; "Restore default shortcuts" |
@@ -81,4 +82,4 @@ Geometry (rotation, flip, ratio, zoom) goes back to the defaults when the next f
 
 ## Language
 
-The interface language is chosen once, at the first launch, from the language of Windows: French if Windows is in French, English otherwise. It is then kept, even if Windows changes language. Subtitle language codes ("FR", "EN") and technical states ("5.1", "1.0×") are not translated. There is no language switch in the settings.
+Settings › Interface › **Language**: Automatic (Windows) by default, which follows the language of Windows at every launch (French if Windows is in French, English otherwise); or English or Français, kept whatever Windows says. Each choice is written in its own language, so the line is readable whichever language is active. The change applies immediately: the interface reloads while playback continues. If you used LumaQ before this setting existed, your current language is kept as an explicit choice until you touch the setting. Subtitle language codes ("FR", "EN") and technical states ("5.1", "1.0×") are not translated.
