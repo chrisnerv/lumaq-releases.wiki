@@ -1,0 +1,49 @@
+# Installation
+
+## Download
+
+1. Open the [Releases page](https://github.com/chrisnerv/lumaq-releases/releases) and take the latest `LumaQ_<version>_x64-setup.exe`.
+2. Run it. The installer is in English or French, following the language of Windows.
+3. Pages: Welcome, licence (the third-party notice), then installation. When a previous version is present, the installer proposes to uninstall it first; keep the default. Click Finish.
+
+The installer installs LumaQ for your Windows account (no administrator rights needed) and downloads the WebView2 runtime if Windows does not have it. It creates a Start menu entry and, if you tick the option, a desktop shortcut.
+
+<!-- TODO Christopher: à vérifier — dossier d'installation exact (par défaut Tauri : %LOCALAPPDATA%\LumaQ ?) -->
+
+<!-- SCREENSHOT: install-welcome.png — the Welcome page of the installer, in a virtual machine -->
+
+## The Windows warning
+
+The installer is **not signed with a code-signing certificate**. Windows SmartScreen therefore shows "Windows protected your PC" the first time you run it. Click **More info**, then **Run anyway**. Some antivirus products quarantine or block unsigned installers; if that happens, restore the file from the quarantine and add an exception for it (see [Troubleshooting](Troubleshooting)).
+
+Why it is unsigned: a certificate costs money every year and does not change what the program does. What LumaQ does instead: every release is signed with the project's own **minisign key**, and the automatic update refuses any download whose signature does not match the public key built into LumaQ. That protects updates, not the first download. If you want to check the first download yourself, the `.sig` file next to the installer on the Releases page is that signature. <!-- TODO Christopher: à vérifier — clé publique à publier sur le wiki pour vérification manuelle ? -->
+
+## Automatic updates
+
+- At launch, at most once a day, LumaQ reads `latest.json` on this repository. If a newer version exists, the installer is downloaded in the background, its signature is checked, and it is kept in the data folder. Nothing is installed during your session.
+- At the next launch, if an installer is waiting, its signature is checked again, it runs silently, and LumaQ restarts on the new version.
+- Settings › About shows the version, a **Check for updates** button, and the result: "LumaQ 0.6.10 is up to date · checked at 22:41", "0.6.11 available" with an **Install** button, or "Check failed · no network / GitHub unreachable / invalid response".
+- To update by hand, run a newer installer over the current one.
+
+## Where your data is
+
+Everything LumaQ remembers is in `%APPDATA%\com.lumaq.player\`:
+
+| Item | Where |
+|---|---|
+| Settings, resume positions, history, bookmarks and notes, shortcuts, profiles | `state.json` |
+| Thumbnails of the Resume row | `thumbs\` |
+| yt-dlp, the QuickJS-NG JavaScript engine, FFmpeg (downloaded on demand) | `bin\` |
+| Sharpness shader written at run time | `shaders\` |
+| Subtitles downloaded for online addresses | `subs\` |
+| Update installer waiting for the next launch | `update\` |
+
+Screenshots (S key) go to `Pictures\LumaQ`, as PNG, named after the title and the timecode.
+
+Subtitles downloaded from OpenSubtitles for a local file are saved **next to the video** (`Title.en.srt`), never overwriting an existing file.
+
+`state.json` is written atomically. If it becomes unreadable (cut short, invalid), LumaQ never rewrites it: it keeps a copy `state.json.illisible-<timestamp>`, runs the session read-only, and says so on the home screen.
+
+## Uninstall
+
+Windows Settings › Apps › LumaQ › Uninstall. The uninstaller offers to delete the application data (`%APPDATA%\com.lumaq.player`); it is kept unless you tick that option. <!-- TODO Christopher: à vérifier — la case « Delete the application data » apparaît-elle bien dans le désinstalleur ? -->
