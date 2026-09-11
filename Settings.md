@@ -2,7 +2,7 @@
 
 Everything is in the side panel: Tab, I, or a right-click on the video. Tabs: **Info**, **Subtitles**, **Audio**, **Image**, **Settings**. One line per setting below. Sliders: double-click resets to the default; the wheel moves by small steps. Switches show "●" when on and "○" when off. Everything is saved immediately in `state.json` (see [Installation](Installation)).
 
-<!-- SCREENSHOT: settings-tab.png — the Settings tab scrolled to the top (Profile, Music, Window, Playback, Network, Online subtitles) -->
+<!-- SCREENSHOT: settings-tab.png — the Settings tab scrolled to the top (Profile, Playback, Music, Window, Network, Online subtitles) -->
 
 ## Info
 
@@ -66,13 +66,13 @@ Geometry (rotation, flip, ratio, zoom) goes back to the defaults when the next f
 | Line | Meaning |
 |---|---|
 | Profile | Auto · Film · Series · Anime · Music (see [Video](Video)) |
+| Playback › Single click on the video | Play/pause · Nothing (double-click stays fullscreen) |
+| Playback › Play next file in folder | At the end of a single file (video, or music from a loose folder), play the next file of the folder; off by default. Files opened together always chain; an album always chains without gaps |
+| Playback › Skip black and silent passages | Automatic skipping, off by default; K skips by hand |
 | Music › Visualizer | Wave · Radial · Bars |
 | Music › Gradient | rainbow · logo · Luma |
 | Music › Frame rate | 30 · 60 |
 | Window › Dark room | Dim the other screens in fullscreen (D key), on by default |
-| Playback › Single click on the video | Play/pause · Nothing (double-click stays fullscreen) |
-| Playback › Play next file in folder | At the end of a single file (video, or music from a loose folder), play the next file of the folder; off by default. Files opened together always chain; an album always chains without gaps |
-| Playback › Skip black and silent passages | Automatic skipping, off by default; K skips by hand |
 | Network › Cache | Auto · 50 MB · 200 MB · 1 GB |
 | Online subtitles › OpenSubtitles API key | Shown masked ("••••1234" or "None"); click to enter a new one, "Clear the key" to remove it; link to get a free key |
 | Shortcuts | One line per action, grouped by section; click, press a key; "Restore default shortcuts" |
