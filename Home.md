@@ -19,7 +19,7 @@ LumaQ is a video and music player for Windows. It plays local files, folders and
 
 ## Requirements
 
-- Windows 11, 64-bit. <!-- TODO Christopher: à vérifier — Windows 10 fonctionne-t-il ? -->
+- Requires Windows 10 (1803 or later) or Windows 11, 64-bit. Tested on Windows 11 25H2 on an Acer ConceptD 7 (i7-10875H, RTX 2080 Super, dual display at 200 % / 150 %).
 - WebView2 runtime (present on Windows 11; the installer downloads it if it is missing).
 - A GPU with working video drivers. Hardware decoding is used when available.
 

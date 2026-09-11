@@ -14,7 +14,7 @@ If frames are dropped:
 
 - Set Upscaling to **No** and Sharpness to 0 (Image tab, Rendering), or press U to compare: the shaders are the most expensive part.
 - Turn off **Motion interpolation**.
-- Windows Settings › System › Display › Graphics: add `lumaq.exe` and choose **High performance**, then restart LumaQ. <!-- TODO Christopher: à vérifier — utile en pratique ou déjà couvert par les exports Optimus ? -->
+- `lumaq.exe` exports the `NvOptimusEnablement` and `AmdPowerXpressRequestHighPerformance` symbols, which is how a program tells the NVIDIA and AMD drivers to run it on the discrete GPU. You normally have nothing to set. The Windows Graphics setting (Settings › System › Display › Graphics, `%LOCALAPPDATA%\LumaQ\lumaq.exe`) only matters if it was set to **Power saving** for LumaQ, which overrides the driver: set it back to **Let Windows decide** or **High performance**.
 - On battery, Windows and the GPU driver throttle; plug the laptop in.
 
 ## A file does not open
@@ -67,10 +67,8 @@ Example in PowerShell:
 $env:LUMAQ_MPV_LOG = "$env:TEMP\lumaq-mpv.log"; & "$env:LOCALAPPDATA\LumaQ\lumaq.exe" "C:\path\to\video.mkv"
 ```
 
-<!-- TODO Christopher: à vérifier — chemin exact de lumaq.exe une fois installé -->
-
 Other variables: `LUMAQ_DATA_DIR=<folder>` uses another data folder (a clean profile for testing), `LUMAQ_NO_UPDATE=1` skips the pending update at launch.
 
 ## Reporting a problem
 
-Open an issue on [chrisnerv/lumaq-releases](https://github.com/chrisnerv/lumaq-releases/issues) with the LumaQ version (Settings › About), the Windows version, the GPU, what you did, what happened, and the log above if you have one. <!-- TODO Christopher: à vérifier — les issues sont-elles activées sur lumaq-releases ? -->
+Open an issue on [chrisnerv/lumaq-releases](https://github.com/chrisnerv/lumaq-releases/issues) with the LumaQ version (Settings › About), the Windows version, the GPU, what you did, what happened, and the log above if you have one.

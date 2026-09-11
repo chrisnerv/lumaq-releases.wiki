@@ -71,6 +71,7 @@ Geometry (rotation, flip, ratio, zoom) goes back to the defaults when the next f
 | Music › Frame rate | 30 · 60 |
 | Window › Dark room | Dim the other screens in fullscreen (D key), on by default |
 | Playback › Single click on the video | Play/pause · Nothing (double-click stays fullscreen) |
+| Playback › Play next file in folder | At the end of a single file (video, or music from a loose folder), play the next file of the folder; off by default. Files opened together always chain; an album always chains without gaps |
 | Playback › Skip black and silent passages | Automatic skipping, off by default; K skips by hand |
 | Network › Cache | Auto · 50 MB · 200 MB · 1 GB |
 | Online subtitles › OpenSubtitles API key | Shown masked ("••••1234" or "None"); click to enter a new one, "Clear the key" to remove it; link to get a free key |
@@ -80,4 +81,4 @@ Geometry (rotation, flip, ratio, zoom) goes back to the defaults when the next f
 
 ## Language
 
-The interface follows the language of Windows at first launch: French if Windows is in French, English otherwise. Subtitle language codes ("FR", "EN") and technical states ("5.1", "1.0×") are not translated. There is no language switch in the settings. <!-- TODO Christopher: à vérifier — la langue est-elle relue à chaque lancement ou figée au premier ? -->
+The interface language is chosen once, at the first launch, from the language of Windows: French if Windows is in French, English otherwise. It is then kept, even if Windows changes language. Subtitle language codes ("FR", "EN") and technical states ("5.1", "1.0×") are not translated. There is no language switch in the settings.

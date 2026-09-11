@@ -4,7 +4,7 @@ The texts below are shipped with LumaQ: installer licence page, `licenses\` fold
 
 ## LumaQ
 
-<!-- TODO Christopher: à vérifier — licence de LumaQ lui-même (aucun fichier LICENSE dans le dépôt ; le code est dans un dépôt privé). Indiquer ici la licence ou « proprietary, free of charge ». -->
+LumaQ's own license will be announced before 1.0. Third-party components are listed below.
 
 ## Playback engine
 

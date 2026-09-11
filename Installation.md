@@ -6,9 +6,7 @@
 2. Run it. The installer is in English or French, following the language of Windows.
 3. Pages: Welcome, licence (the third-party notice), then installation. When a previous version is present, the installer proposes to uninstall it first; keep the default. Click Finish.
 
-The installer installs LumaQ for your Windows account (no administrator rights needed) and downloads the WebView2 runtime if Windows does not have it. It creates a Start menu entry and, if you tick the option, a desktop shortcut.
-
-<!-- TODO Christopher: à vérifier — dossier d'installation exact (par défaut Tauri : %LOCALAPPDATA%\LumaQ ?) -->
+The installer installs LumaQ for your Windows account (no administrator rights needed) in `%LOCALAPPDATA%\LumaQ` (the program is `%LOCALAPPDATA%\LumaQ\lumaq.exe`; you can choose another folder on the directory page) and downloads the WebView2 runtime if Windows does not have it. It creates a Start menu entry and, if you tick the option, a desktop shortcut.
 
 <!-- SCREENSHOT: install-welcome.png — the Welcome page of the installer, in a virtual machine -->
 
@@ -16,7 +14,25 @@ The installer installs LumaQ for your Windows account (no administrator rights n
 
 The installer is **not signed with a code-signing certificate**. Windows SmartScreen therefore shows "Windows protected your PC" the first time you run it. Click **More info**, then **Run anyway**. Some antivirus products quarantine or block unsigned installers; if that happens, restore the file from the quarantine and add an exception for it (see [Troubleshooting](Troubleshooting)).
 
-Why it is unsigned: a certificate costs money every year and does not change what the program does. What LumaQ does instead: every release is signed with the project's own **minisign key**, and the automatic update refuses any download whose signature does not match the public key built into LumaQ. That protects updates, not the first download. If you want to check the first download yourself, the `.sig` file next to the installer on the Releases page is that signature. <!-- TODO Christopher: à vérifier — clé publique à publier sur le wiki pour vérification manuelle ? -->
+Why it is unsigned: a certificate costs money every year and does not change what the program does. What LumaQ does instead: every release is signed with the project's own **minisign key**, and the automatic update refuses any download whose signature does not match the public key built into LumaQ. That protects updates, not the first download. To check the first download yourself, use the `.sig` file published next to the installer on the Releases page.
+
+### Verifying an installer by hand
+
+Public key (minisign, key id `4F876D5EB7D309F7`):
+
+```
+RWT3CdO3Xm2HT/Ai9MHZvzMOoI0jvQ946G6GK4h8rRxP1RDSb/jOQ3Zw
+```
+
+The `.sig` file on the Releases page is a minisign signature encoded in base64 (Tauri's format). With [minisign](https://jedisct1.github.io/minisign/) installed, in PowerShell, from the folder holding the installer and its `.sig`:
+
+```powershell
+$v = "0.6.10"
+[IO.File]::WriteAllText("LumaQ_${v}_x64-setup.exe.minisig", [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String((Get-Content "LumaQ_${v}_x64-setup.exe.sig" -Raw).Trim())))
+minisign -Vm "LumaQ_${v}_x64-setup.exe" -x "LumaQ_${v}_x64-setup.exe.minisig" -P RWT3CdO3Xm2HT/Ai9MHZvzMOoI0jvQ946G6GK4h8rRxP1RDSb/jOQ3Zw
+```
+
+`Signature and comment signature verified` means the installer is the one that was published. The same key, base64-encoded, is the `pubkey` built into LumaQ: `dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDRGODc2RDVFQjdEMzA5RjcKUldUM0NkTzNYbTJIVC9BaTlNSFp2ek1Pb0kwanZROTQ2RzZHSzRoOHJSeFAxUkRTYi9qT1EzWncK`.
 
 ## Automatic updates
 
@@ -46,4 +62,4 @@ Subtitles downloaded from OpenSubtitles for a local file are saved **next to the
 
 ## Uninstall
 
-Windows Settings › Apps › LumaQ › Uninstall. The uninstaller offers to delete the application data (`%APPDATA%\com.lumaq.player`); it is kept unless you tick that option. <!-- TODO Christopher: à vérifier — la case « Delete the application data » apparaît-elle bien dans le désinstalleur ? -->
+Windows Settings › Apps › LumaQ › Uninstall. The confirmation page of the uninstaller has a checkbox **Delete the application data**: unticked (the default), your settings, history and bookmarks in `%APPDATA%\com.lumaq.player` are kept for a later installation; ticked, that folder and `%LOCALAPPDATA%\com.lumaq.player` (the WebView2 cache) are removed.
